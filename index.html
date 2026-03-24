@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujjawal Food Shop Premium</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #fff3e0, #ffe0b2);
+  scroll-behavior: smooth;
+}
+
+header {
+  background: linear-gradient(45deg, #d35400, #ff6f00);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  background: #ff8c42;
+  padding: 12px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') no-repeat center/cover;
+  color: white;
+}
+
+.hero h1 {
+  font-size: 50px;
+}
+
+.btn {
+  padding: 14px 30px;
+  background: #e53935;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  margin-top: 20px;
+  border-radius: 8px;
+}
+
+.menu, .gallery {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.menu-items, .gallery-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.contact {
+  background: #fff3e0;
+  padding: 40px;
+  text-align: center;
+}
+
+footer {
+  background: #d35400;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  width: 320px;
+}
+
+.popup-content input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  color: red;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>🍛 Ujjawal Food Shop - Premium Dhaba</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#menu">Menu</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Delicious Desi Taste</h1>
+  <p>Best Dhaba in Madhubani</p>
+  <button class="btn" onclick="openForm()">Order Now</button>
+</section>
+
+<section class="menu" id="menu">
+  <h2>Our Menu</h2>
+  <div class="menu-items">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398">
+      <h3>Paneer Butter Masala</h3>
+      <p>₹120</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d">
+      <h3>Chicken Curry</h3>
+      <p>₹150</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1625944525533-473f1b7a0a76">
+      <h3>Dal Tadka</h3>
+      <p>₹80</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be">
+      <h3>Tandoori Roti</h3>
+      <p>₹10</p>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2>Our Dhaba Gallery</h2>
+  <div class="gallery-items">
+    <div class="card"><img src="https://images.unsplash.com/photo-1555992336-03a23c5c8c2b"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p><b>State:</b> Bihar</p>
+  <p><b>District:</b> Madhubani</p>
+  <p><b>Area:</b> Ghoghardiha</p>
+  <p><b>Phone:</b> 7033506055</p>
+  <p><b>Email:</b> ujjawalchaudhary729@gmail.com</p>
+</section>
+
+<footer>© 2026 Ujjawal Food Shop</footer>
+
+<div class="popup" id="orderForm">
+  <div class="popup-content">
+    <span class="close" onclick="closeForm()">✖</span>
+    <h3>Place Your Order</h3>
+    <input type="text" placeholder="Your Name">
+    <input type="text" placeholder="Your Phone Number">
+    <input type="text" placeholder="Food Name">
+    <button class="btn" onclick="sendOrder()">Send</button>
+  </div>
+</div>
+
+<script>
+function openForm() {
+  document.getElementById("orderForm").style.display = "flex";
+}
+function closeForm() {
+  document.getElementById("orderForm").style.display = "none";
+}
+function sendOrder() {
+  alert("Order Sent Successfully!");
+  closeForm();
+}
+</script>
+
+</body>
+</html>
